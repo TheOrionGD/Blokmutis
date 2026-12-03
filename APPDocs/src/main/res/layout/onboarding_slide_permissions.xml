@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:gravity="center"
-            android:text="Enable permissions below so BlockSilent can automatically manage your sound profiles on campus without keeping the app open."
+            android:text="Enable permissions below so Blokmutis can automatically manage your sound profiles on campus without keeping the app open."
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 

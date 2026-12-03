@@ -146,7 +146,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="Device manufacturers (Samsung, Xiaomi/MIUI, OnePlus, Oppo, Vivo, Realme) use aggressive background kill managers (Doze mode, App Sleep, Auto-start restrictions).\n\nAllowing Unrestricted / No Optimization for BlockSilent ensures:\n• Instant geofence entry &amp; exit detection\n• Silent mode trigger even when phone is locked\n• Smooth timetable schedule transitions"
+                    android:text="Device manufacturers (Samsung, Xiaomi/MIUI, OnePlus, Oppo, Vivo, Realme) use aggressive background kill managers (Doze mode, App Sleep, Auto-start restrictions).\n\nAllowing Unrestricted / No Optimization for Blokmutis ensures:\n• Instant geofence entry &amp; exit detection\n• Silent mode trigger even when phone is locked\n• Smooth timetable schedule transitions"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp" />
             </LinearLayout>

@@ -1,0 +1,143 @@
+package com.blokmutis.app.fragments;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.fragment.app.Fragment;
+
+import com.blokmutis.app.R;
+import com.blokmutis.app.database.AppDatabase;
+import com.blokmutis.app.database.entities.SettingsEntity;
+import com.blokmutis.app.geofence.GeofenceManager;
+import com.blokmutis.app.security.SecureStorageHelper;
+
+public class PrivacyFragment extends Fragment {
+
+    private ImageButton btnBackPrivacy;
+    private TextView tvKeystoreStatus;
+    private Button btnTestKeyStore;
+    private Button btnPurgeHistoryOnly;
+    private Button btnClearDataPrivacy;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_privacy, container, false);
+
+        btnBackPrivacy = view.findViewById(R.id.btnBackPrivacy);
+        tvKeystoreStatus = view.findViewById(R.id.tvKeystoreStatus);
+        btnTestKeyStore = view.findViewById(R.id.btnTestKeyStore);
+        btnPurgeHistoryOnly = view.findViewById(R.id.btnPurgeHistoryOnly);
+        btnClearDataPrivacy = view.findViewById(R.id.btnClearDataPrivacy);
+
+        btnBackPrivacy.setOnClickListener(v -> {
+            if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                getParentFragmentManager().popBackStack();
+            } else if (getActivity() != null) {
+                getActivity().getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
+
+        btnTestKeyStore.setOnClickListener(v -> testKeyStoreLoop());
+        btnPurgeHistoryOnly.setOnClickListener(v -> purgeHistoryLogs());
+        btnClearDataPrivacy.setOnClickListener(v -> showClearAllDataConfirmation());
+
+        return view;
+    }
+
+    private void testKeyStoreLoop() {
+        if (!isAdded() || getContext() == null) return;
+        try {
+            Context ctx = requireContext();
+            String testSecret = "Blokmutis_Secured_Payload_" + System.currentTimeMillis();
+            SecureStorageHelper.saveSecureString(ctx, "test_crypto_key", testSecret);
+            String decrypted = SecureStorageHelper.getSecureString(ctx, "test_crypto_key", "");
+
+            if (testSecret.equals(decrypted)) {
+                tvKeystoreStatus.setText("AES-256-GCM (Hardware Verified)");
+                Toast.makeText(ctx, "KeyStore Cipher Loop Verified Successfully!", Toast.LENGTH_SHORT).show();
+            } else {
+                tvKeystoreStatus.setText("Verification Mismatch");
+                Toast.makeText(ctx, "KeyStore Verification Mismatch", Toast.LENGTH_LONG).show();
+            }
+        } catch (Exception e) {
+            tvKeystoreStatus.setText("Error: " + e.getMessage());
+            if (isAdded() && getContext() != null) {
+                Toast.makeText(requireContext(), "Crypto Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    private void purgeHistoryLogs() {
+        if (!isAdded() || getContext() == null) return;
+        Context appContext = requireContext().getApplicationContext();
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Purge Decision History")
+                .setMessage("Delete all automation decisions and geofence transition history?")
+                .setPositiveButton("Purge", (dialog, which) -> {
+                    AppDatabase.databaseWriteExecutor.execute(() -> {
+                        AppDatabase db = AppDatabase.getInstance(appContext);
+                        db.automationDecisionDao().deleteAll();
+                        db.historyDao().deleteAll();
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() -> {
+                                if (isAdded() && getContext() != null) {
+                                    Toast.makeText(requireContext(), "History logs purged.", Toast.LENGTH_SHORT).show();
+                                }
+                            });
+                        }
+                    });
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void showClearAllDataConfirmation() {
+        if (!isAdded() || getContext() == null) return;
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Factory Reset App Data?")
+                .setMessage("This will permanently delete all geofences, emergency contacts, history, and settings from your device. Are you sure?")
+                .setPositiveButton("Reset Everything", (dialog, which) -> {
+                    Context appContext = requireContext().getApplicationContext();
+                    AppDatabase.databaseWriteExecutor.execute(() -> {
+                        AppDatabase database = AppDatabase.getInstance(appContext);
+                        GeofenceManager geofenceManager = new GeofenceManager(appContext);
+                        geofenceManager.unregisterAllGeofences();
+
+                        database.blockDao().deleteAll();
+                        database.timetableDao().deleteAll();
+                        database.historyDao().deleteAll();
+                        database.contactDao().deleteAll();
+                        database.activeGeofenceStateDao().deleteAll();
+                        database.emergencyContactDao().deleteAll();
+                        database.emergencyEventDao().deleteAll();
+                        database.automationDecisionDao().deleteAll();
+                        database.wearableSettingsDao().deleteAll();
+
+                        database.settingsDao().insertOrUpdate(new SettingsEntity(true, true, "NORMAL", 0, false));
+
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() -> {
+                                if (isAdded() && getContext() != null) {
+                                    Toast.makeText(requireContext(), "All local data reset to factory defaults.", Toast.LENGTH_SHORT).show();
+                                }
+                            });
+                        }
+                    });
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+}
+

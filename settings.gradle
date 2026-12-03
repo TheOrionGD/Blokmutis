@@ -13,7 +13,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BlockSilent"
+rootProject.name = "Blokmutis"
 include ':app'
 project(':app').projectDir = new File(settingsDir, 'APPDocs')
 

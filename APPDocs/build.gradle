@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.blocksilent.app'
+    namespace 'com.blokmutis.app'
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.blocksilent.app"
+        applicationId "com.blokmutis.app"
         minSdk 24
         targetSdk 36
         versionCode 213
@@ -25,9 +25,9 @@ android {
     signingConfigs {
         release {
             storeFile file('release-key.jks')
-            storePassword 'blocksilent123'
-            keyAlias 'blocksilent'
-            keyPassword 'blocksilent123'
+            storePassword 'blokmutis123'
+            keyAlias 'blokmutis'
+            keyPassword 'blokmutis123'
         }
     }
 

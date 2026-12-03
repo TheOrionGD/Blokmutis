@@ -81,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="BlockSilent never connects to external servers, cloud tracking, or analytics endpoints. All sound automation rules, Wi-Fi BSSID maps, location geofences, and VIP contacts remain strictly on your physical device."
+                    android:text="Blokmutis never connects to external servers, cloud tracking, or analytics endpoints. All sound automation rules, Wi-Fi BSSID maps, location geofences, and VIP contacts remain strictly on your physical device."
                     android:textColor="#2E7D32"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -164,7 +164,7 @@
                         android:id="@+id/tvKeyAlias"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="blocksilent_master_key"
+                        android:text="blokmutis_master_key"
                         android:textColor="@color/text_primary"
                         android:textStyle="italic" />
                 </LinearLayout>

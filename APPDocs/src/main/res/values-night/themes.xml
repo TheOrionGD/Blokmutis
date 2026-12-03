@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.BlockSilent" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Blokmutis" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary_dark</item>
         <item name="colorOnPrimary">#0B0F19</item>
@@ -18,7 +18,7 @@
         <item name="materialCardViewStyle">@style/AppCardStyle</item>
     </style>
 
-    <style name="Theme.BlockSilent.NoActionBar">
+    <style name="Theme.Blokmutis.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowAnimationStyle">@style/AppWindowAnimation</item>
